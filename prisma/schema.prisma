@@ -1,0 +1,19 @@
+// Arch Note: Prisma schema lives in Infrastructure — the outermost layer.
+// The domain entity User and this DB model can differ freely.
+// The PrismaUserRepository adapter is the only bridge between them.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
